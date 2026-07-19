@@ -1,0 +1,33 @@
+## Root: shared tool configuration only. Python packages live in apps/* and packages/*
+## and are installed editable (see Makefile `setup` and ADR-0002).
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["apps/web", "node_modules"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # bugbear
+    "SIM", # simplify
+    "RUF", # ruff-specific
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = [
+    "apps/api/tests",
+    "apps/worker/tests",
+    "packages/module-sdk/tests",
+    "tests",
+]
