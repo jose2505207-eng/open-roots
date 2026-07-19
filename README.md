@@ -28,10 +28,14 @@ make dev                      # start postgres/postgis, redis, minio, api, worke
 make dev-web                  # start the Vite dev server (separate terminal)
 ```
 
-- API: http://localhost:8000 — health at `/health`, readiness at `/ready`,
+- API: http://localhost:8100 — health at `/health`, readiness at `/ready`,
   OpenAPI docs at `/docs`
-- Web shell: http://localhost:5173
-- MinIO console: http://localhost:9001
+- Web shell: http://localhost:5273
+- MinIO console: http://localhost:9101
+
+Host ports intentionally avoid the standalone Keyline Studio dev stack
+(8000/5173/9000/9001) so both run side by side during migration; override the
+`*_PORT` variables in `.env` to change bindings.
 
 ## Common commands
 
