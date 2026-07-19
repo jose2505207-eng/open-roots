@@ -54,8 +54,16 @@ if [ -f package.json ] && command -v npm >/dev/null 2>&1; then
     done
 fi
 
-if { [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -d tests ]; } && command -v pytest >/dev/null 2>&1; then
-    run_check pytest -q
+# Bare pytest only when the project defines no `make test` (which is the
+# canonical runner and uses the project venv). Prefer the venv's pytest so a
+# stray host-level pytest without the project's packages can't cause false FAILs.
+if ! { [ -f Makefile ] && grep -qE '^test:' Makefile; }; then
+    if [ -x .venv/bin/pytest ]; then
+        run_check .venv/bin/pytest -q
+    elif { [ -f pyproject.toml ] || [ -f pytest.ini ] || [ -d tests ]; } \
+            && command -v pytest >/dev/null 2>&1; then
+        run_check pytest -q
+    fi
 fi
 
 if [ -f Makefile ]; then
