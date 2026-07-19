@@ -1,0 +1,19 @@
+LICENSE PLACEHOLDER — DECISION PENDING
+
+Open Roots is intended to be released under an OSI-approved open-source license.
+The project owner must make the final licensing decision before any public release
+or acceptance of external contributions.
+
+Candidates under consideration:
+
+- Apache License 2.0 — permissive, patent grant, business-friendly; maximizes
+  adoption by farms, consultancies, and vendors.
+- GNU AGPL v3 — copyleft including network use; keeps hosted derivatives open,
+  which may matter for a community platform.
+
+Until a license is chosen, all rights are reserved by the project owner, and
+contributions should not be solicited from the general public.
+
+Action for the owner: replace this file with the chosen license text and update the
+"License" sections of README.md and ARCHITECTURE.md and the `license` fields of
+package manifests.
