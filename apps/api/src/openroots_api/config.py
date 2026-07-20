@@ -45,16 +45,25 @@ class Settings(BaseSettings):
     # Secrets use SecretStr so they never appear in logs or reprs.
     secret_key: SecretStr = SecretStr(_DEV_SECRET)
 
-    database_url: str = "postgresql+psycopg://openroots:openroots@localhost:5432/openroots"
-    redis_url: str = "redis://localhost:6379/0"
+    # Host-port defaults are deliberately non-standard (5433/6380/9100): the
+    # standard ports on this host belong to the legacy Keyline Studio stack and
+    # an unrelated host PostgreSQL that must never be touched.
+    database_url: str = "postgresql+psycopg://openroots:openroots@localhost:5433/openroots"
+    redis_url: str = "redis://localhost:6380/0"
 
-    s3_endpoint_url: str = "http://localhost:9000"
+    s3_endpoint_url: str = "http://localhost:9100"
     s3_access_key: str = "openroots"
     s3_secret_key: SecretStr = SecretStr(_DEV_S3_SECRET)
     s3_bucket: str = "openroots"
 
     log_level: str = "INFO"
-    cors_origins: list[str] = ["http://localhost:5173"]
+    cors_origins: list[str] = ["http://localhost:5273"]
+
+    # Module webhook ingestion (Slice B, B3): module_id -> HMAC secret. Sourced
+    # from OPENROOTS_MODULE_WEBHOOK_SECRETS as a JSON object, e.g.
+    # {"keyline-studio": "...", "agave-field": "..."}. Empty by default so no
+    # webhook is accepted until an operator configures it.
+    module_webhook_secrets: dict[str, str] = Field(default_factory=dict)
 
     @field_validator("log_level")
     @classmethod

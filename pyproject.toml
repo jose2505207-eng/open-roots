@@ -17,6 +17,18 @@ select = [
     "RUF", # ruff-specific
 ]
 
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency-injection idiom is `param: T = Depends(...)`: the call
+# is evaluated once per request by FastAPI itself, not once at import time
+# like a normal mutable default, so B008 does not apply to it (Slice B, B1/B2).
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Header",
+    "fastapi.Query",
+    "fastapi.Path",
+    "fastapi.Body",
+]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true

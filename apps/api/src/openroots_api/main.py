@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from openroots_api import CORE_API_VERSION, __version__
+from openroots_api.api import build_api_router
 from openroots_api.config import Settings, get_settings
 from openroots_api.logging import configure_logging, get_logger
 
@@ -126,6 +127,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "service_version": __version__,
             "environment": settings.environment.value,
         }
+
+    app.include_router(build_api_router(), prefix="/api/v1")
 
     log.info("app_created", environment=settings.environment.value)
     return app
