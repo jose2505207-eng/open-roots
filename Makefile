@@ -6,7 +6,7 @@ MYPY := $(VENV)/bin/mypy
 
 PY_SRC := apps/api/src apps/worker/src packages/module-sdk/src
 
-.PHONY: setup dev dev-web stop logs test lint format typecheck migrate seed module-check
+.PHONY: setup dev dev-web stop logs test lint format typecheck migrate migrate-check seed module-check
 
 setup: ## Install backend (venv + editable) and frontend (npm) dependencies
 	python3 -m venv $(VENV)
@@ -40,8 +40,11 @@ format:
 typecheck:
 	$(MYPY) $(PY_SRC)
 
-migrate: ## Database migrations (Alembic) — lands in Phase 2
-	@echo "Not implemented yet: Alembic migrations arrive in Phase 2 (see docs/architecture/implementation-checklist.md)"; exit 1
+migrate: ## Apply Alembic migrations against OPENROOTS_DATABASE_URL
+	$(VENV)/bin/alembic upgrade head
+
+migrate-check: ## Offline Alembic check — renders SQL, opens no database connection
+	$(VENV)/bin/alembic upgrade head --sql >/dev/null
 
 seed: ## Development seed data — lands in Phase 2
 	@echo "Not implemented yet: seed data arrives in Phase 2"; exit 1
